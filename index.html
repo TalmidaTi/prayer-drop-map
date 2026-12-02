@@ -416,12 +416,12 @@ function bbox(r) {
 
 /* ---------- the map ---------- */
 const base = location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "");
-const WORLD = { center: coarse ? [-72, 30] : [-40, 32], zoom: coarse ? 0.55 : 1.55 };
+const WORLD_BOUNDS = [[-170, -56], [180, 76]];   // the whole inhabited world, fully zoomed out
 const map = new maplibregl.Map({
   container: "map",
   style: { version: 8, glyphs: base + "fonts/{fontstack}/{range}.woff2", sources: {},
            layers: [{ id: "sea", type: "background", paint: { "background-color": "#020f0e" } }] },
-  center: WORLD.center, zoom: WORLD.zoom, minZoom: 0.4, maxZoom: 11.5, renderWorldCopies: false,
+  bounds: WORLD_BOUNDS, fitBoundsOptions: { padding: 8 }, minZoom: -1, maxZoom: 11.5, renderWorldCopies: false,
   dragRotate: false, pitchWithRotate: false, cooperativeGestures: coarse, fadeDuration: 0,
   attributionControl: { compact: true, customAttribution: "Natural Earth" }
 });
@@ -586,7 +586,7 @@ const VIEWS = { world: null, us: [[-125, 24], [-66, 49.5]], eu: [[-11, 35], [31,
 function pressView(v) { document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v)); }
 function setView(v) {
   pressView(v); popup.remove();
-  if (!VIEWS[v]) return map.flyTo({ ...WORLD, duration: FLY });
+  if (!VIEWS[v]) return map.fitBounds(WORLD_BOUNDS, { padding: 8, duration: FLY });
   map.fitBounds(VIEWS[v], { padding: { top: 60, bottom: 30, left: 30, right: 60 }, duration: FLY });
 }
 document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));

@@ -104,7 +104,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .pd-pop .heart { color: var(--heart); }
 
 /* replay + legend bar */
-.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 18px; padding: 14px 16px; border-top: 1px solid var(--line); background: rgba(3, 23, 22, 0.92); }
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 18px; padding: 14px 16px 12px; border-top: 1px solid var(--line); background: rgba(3, 23, 22, 0.92); }
 .play { display: inline-flex; align-items: center; gap: 8px; font: 700 13px/1 var(--ui); color: #2b1d05; background: var(--gold-hi); border: 0; border-radius: 999px; padding: 10px 16px 10px 13px; cursor: pointer; white-space: nowrap; box-shadow: 0 0 22px rgba(243, 196, 107, 0.3); }
 .play svg { width: 12px; height: 12px; fill: currentColor; }
 .track { display: grid; gap: 6px; min-width: 0; }
@@ -112,7 +112,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold-hi); }
 .ticks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
 .ticks span:nth-child(2) { color: var(--gold-hi); }
 .ticks span:last-child { text-align: right; }
-.legend { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; font-size: 12.5px; color: var(--muted); }
+.legend { grid-column: 1 / -1; display: flex; gap: 8px 22px; align-items: center; flex-wrap: wrap; justify-content: center; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .k { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .k.ship { background: #fff1cf; box-shadow: 0 0 4px 2px var(--gold-hi), 0 0 12px 4px rgba(243, 196, 107, 0.5); }
@@ -195,8 +195,7 @@ footer { color: var(--muted); font-size: 12.5px; display: flex; justify-content:
   .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .duo, .ways { grid-template-columns: minmax(0, 1fr); }
   .towns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bar { grid-template-columns: auto minmax(0, 1fr); }
-  .legend { grid-column: 1 / -1; justify-content: flex-start; }
+  .legend { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
   header.top img { width: 58px; height: 58px; }
@@ -219,7 +218,7 @@ footer { color: var(--muted); font-size: 12.5px; display: flex; justify-content:
       <h1>The Saintly Street Crew <em>around the world</em></h1>
       <p class="lede">Every light on this map represents a community where someone said yes to planting little seeds of faith — leaving prayer cards around town for others to discover. What began with one little disciple and an oversized print order has grown, by the grace of God, into a worldwide mission of mercy.</p>
     </div>
-    <div class="live"><i></i>Updated Nov 30, 2026</div>
+    <div class="live"><i></i>Updated Dec 2, 2026</div>
   </header>
 
   <section class="stats" aria-label="Prayer Drop totals">
@@ -372,7 +371,7 @@ function paintTotals(s) {
   document.getElementById("s-states").textContent = s.states.size;
   document.getElementById("s-countries").textContent = s.countries.size;
   document.getElementById("s-cards").textContent = nf.format(s.cards);
-  document.getElementById("s-cards-sub").textContent = "+" + nf.format(s.waiting) + " more packed and waiting to ship";
+  document.getElementById("s-cards-sub").textContent = "+" + nf.format(s.waiting) + " more requested and awaiting fulfillment";
 }
 paintTotals(snapshot(cut));
 

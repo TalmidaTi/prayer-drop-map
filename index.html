@@ -253,6 +253,7 @@ footer { color: var(--muted); font-size: 12.5px; display: flex; justify-content:
     </div>
   </section>
 
+  <!--FULL-ONLY-START-->
   <section class="mission" aria-labelledby="mission-title">
     <h2 id="mission-title">Be part of the mission</h2>
     <div class="ways">
@@ -324,6 +325,7 @@ footer { color: var(--muted); font-size: 12.5px; display: flex; justify-content:
     <span>Talmid Studios · PO Box 7012 · Amarillo, Texas · @TalmidStudios</span>
     <span>Map data: Natural Earth</span>
   </footer>
+  <!--FULL-ONLY-END-->
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
@@ -625,7 +627,7 @@ document.getElementById("play").addEventListener("click", () => {
 /* ---------- busiest towns ---------- */
 const busiest = TOWNS.map(t => ({ t, n: t[6].reduce((a, m) => a + m[1], 0) })).sort((a, b) => b.n - a.n).slice(0, 10);
 const topN = busiest[0].n, list = document.getElementById("towns");
-busiest.forEach(({ t, n }) => {
+if (list) busiest.forEach(({ t, n }) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "town";
   b.innerHTML = '<span class="name">' + esc(t[0]) + ", " + esc(t[1]) + '</span><span class="n">' + n + '</span><span class="fill"><i style="width:' + (100 * n / topN).toFixed(1) + '%"></i></span>';
@@ -666,8 +668,8 @@ function showNews(all) {
     newsList.appendChild(li);
   });
 }
-showNews(false);
-if (NEWS.length > 5) {
+if (newsList) showNews(false);
+if (newsList && NEWS.length > 5) {
   const more = document.createElement("button");
   more.type = "button"; more.className = "more"; more.textContent = "Show more news"; more.setAttribute("aria-expanded", "false");
   more.addEventListener("click", () => { const open = more.getAttribute("aria-expanded") !== "true"; showNews(open); more.setAttribute("aria-expanded", open); more.textContent = open ? "Show less" : "Show more news"; });
@@ -678,7 +680,7 @@ if (NEWS.length > 5) {
 fetch("found.json").then(r => r.ok ? r.json() : []).catch(() => []).then(found => {
   const list = (Array.isArray(found) ? found : []).filter(f => f.story).sort((a, b) => (b.month || "") < (a.month || "") ? -1 : 1).slice(0, 3);
   if (!list.length) return;
-  const box = document.getElementById("stories"); box.innerHTML = "";
+  const box = document.getElementById("stories"); if (!box) return; box.innerHTML = "";
   list.forEach(f => {
     const d = document.createElement("div"); d.className = "story";
     d.innerHTML = '<svg class="ico rose" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>' +
@@ -690,6 +692,7 @@ fetch("found.json").then(r => r.ok ? r.json() : []).catch(() => []).then(found =
 /* ---------- found-a-card links ---------- */
 ["share", "share2"].forEach(id => {
   const a = document.getElementById(id);
+  if (!a) return;
   if (FORM_URL && /^https:\/\//.test(FORM_URL)) { a.href = FORM_URL; return; }
   a.setAttribute("aria-disabled", "true"); a.removeAttribute("target");
   a.addEventListener("click", e => e.preventDefault());
